@@ -1,0 +1,17 @@
+name: .NET
+on:
+  push:
+    branches: [ main, "redesign/**" ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore DataBaseGENERIC.sln
+      - run: dotnet build DataBaseGENERIC.sln --configuration Release --no-restore
+      - run: dotnet run --project examples/DataBaseGENERIC.Demo/DataBaseGENERIC.Demo.csproj --configuration Release --no-build
