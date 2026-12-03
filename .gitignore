@@ -1,4 +1,23 @@
-node_modules/
-.env
-__pycache__/
-*.log
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
+TestResults/
+
+# Build output
+**/bin/
+**/obj/
+
+# SQLite databases
+*.db
+*.db-shm
+*.db-wal
+
+# IDE
+.vs/
+.vscode/
